@@ -478,23 +478,43 @@
         acts.className = 'acts';
 
         const idxGlobal = state.items.indexOf(it);
+        const catIndices = state.items
+          .map((item, i) => (item.cat === it.cat ? i : -1))
+          .filter(i => i !== -1);
+        const posInCat = catIndices.indexOf(idxGlobal);
+
         const up = document.createElement('button');
         up.type = 'button'; up.className = 'sketch-box btn-ico'; up.textContent = '↑';
-        up.disabled = idxGlobal <= 0;
-        up.style.opacity = idxGlobal <= 0 ? '0.35' : '1';
+        const canUp = posInCat > 0;
+        up.disabled = !canUp;
+        up.style.opacity = canUp ? '1' : '0.35';
         up.onclick = () => {
-          [state.items[idxGlobal - 1], state.items[idxGlobal]] = [state.items[idxGlobal], state.items[idxGlobal - 1]];
+          if (!canUp) return;
+          const targetIdx = catIndices[posInCat - 1];
+          [state.items[targetIdx], state.items[idxGlobal]] = [state.items[idxGlobal], state.items[targetIdx]];
           save(); render();
         };
 
         const dn = document.createElement('button');
         dn.type = 'button'; dn.className = 'sketch-box btn-ico'; dn.textContent = '↓';
-        dn.disabled = idxGlobal >= state.items.length - 1;
-        dn.style.opacity = idxGlobal >= state.items.length - 1 ? '0.35' : '1';
+        const canDn = posInCat !== -1 && posInCat < catIndices.length - 1;
+        dn.disabled = !canDn;
+        dn.style.opacity = canDn ? '1' : '0.35';
         dn.onclick = () => {
-          [state.items[idxGlobal + 1], state.items[idxGlobal]] = [state.items[idxGlobal], state.items[idxGlobal + 1]];
+          if (!canDn) return;
+          const targetIdx = catIndices[posInCat + 1];
+          [state.items[targetIdx], state.items[idxGlobal]] = [state.items[idxGlobal], state.items[targetIdx]];
           save(); render();
         };
+
+        const del = document.createElement('button');
+        del.type = 'button'; del.className = 'sketch-box btn-ico'; del.textContent = '✕';
+        del.onclick = () => { state.items.splice(idxGlobal, 1); save(); render(); };
+
+        acts.append(up, dn, del);
+        li.append(acts);
+      }
+
 
         const del = document.createElement('button');
         del.type = 'button'; del.className = 'sketch-box btn-ico'; del.textContent = '✕';
