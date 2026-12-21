@@ -473,7 +473,7 @@
 
         qtyCtrl.append(minus, qVal, plus);
         li.append(qtyCtrl);
-      } else if (editing) {
+            } else if (editing) {
         const acts = document.createElement('div');
         acts.className = 'acts';
 
@@ -513,16 +513,8 @@
 
         acts.append(up, dn, del);
         li.append(acts);
-      };
-
-
-        const del = document.createElement('button');
-        del.type = 'button'; del.className = 'sketch-box btn-ico'; del.textContent = '✕';
-        del.onclick = () => { state.items.splice(idxGlobal, 1); save(); render(); };
-
-        acts.append(up, dn, del);
-        li.append(acts);
       }
+
 
       return li;
     }
