@@ -19,54 +19,41 @@
 
     body {
       margin: 0;
-      padding: 22px 16px 48px;
+      padding: 20px 14px 48px;
       background: var(--bg);
       color: var(--ink);
       font-family: 'Patrick Hand', cursive, sans-serif;
-      font-size: 24px;
+      font-size: 19px;
     }
 
-    .wrap {
-      max-width: 520px;
-      margin: 0 auto;
-    }
+    .wrap { max-width: 540px; margin: 0 auto; }
 
-    /* Cabecera */
     .head {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
-    .head-title {
-      position: relative;
-      display: inline-block;
-    }
+    .head-title { position: relative; display: inline-block; }
 
     h1 {
       margin: 0;
       font-family: 'Caveat', cursive;
-      font-size: 46px;
+      font-size: 38px;
       font-weight: 700;
       line-height: 1;
       letter-spacing: 0.3px;
     }
 
-    .underline-sketch {
-      display: block;
-      width: 100%;
-      height: 8px;
-      margin-top: 2px;
-    }
+    .underline-sketch { display: block; width: 100%; height: 7px; margin-top: 2px; }
 
-    /* Pestañas */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .sketch-box {
@@ -75,70 +62,52 @@
       color: var(--ink);
       border: 3px solid var(--ink);
       border-radius: 4px 8px 5px 7px / 7px 4px 8px 5px;
-      box-shadow: 5px 5px 0 var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
       cursor: pointer;
       transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
     }
 
-    .sketch-box:active {
-      transform: translate(3px, 3px);
-      box-shadow: 2px 2px 0 var(--ink);
-    }
+    .sketch-box:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
 
-    .tab-btn {
-      padding: 15px 12px;
-      font-size: 24px;
-      text-align: center;
-    }
+    .tab-btn { padding: 12px 10px; font-size: 20px; text-align: center; }
+    .tab-btn.active { background: var(--ink); color: #fff; }
 
-    .tab-btn.active {
-      background: var(--ink);
-      color: #fff;
-    }
-
-    .btn-sm {
-      padding: 7px 16px;
-      font-size: 21px;
-      box-shadow: 4px 4px 0 var(--ink);
-    }
-
-    .btn-sm.active {
-      background: var(--ink);
-      color: #fff;
-    }
+    .btn-sm { padding: 6px 13px; font-size: 18px; box-shadow: 3px 3px 0 var(--ink); }
+    .btn-sm.active { background: var(--ink); color: #fff; }
 
     .btn-ico {
-      width: 38px;
-      height: 38px;
+      width: 32px;
+      height: 32px;
       padding: 0;
-      font-size: 19px;
-      box-shadow: 3px 3px 0 var(--ink);
+      font-size: 16px;
+      box-shadow: 2px 2px 0 var(--ink);
       display: inline-grid;
       place-items: center;
     }
 
-    /* Hoja estilo captura */
     .sheet {
       position: relative;
       border: 4px solid var(--ink);
       border-radius: 26px 8px 10px 4px / 14px 4px 12px 6px;
-      box-shadow: 11px 6px 0 var(--ink);
+      box-shadow: 10px 6px 0 var(--ink);
       background: #fff;
-      padding: 8px 20px 14px;
+      padding: 6px 16px 14px;
     }
 
-    .add-form {
+    .edit-forms {
       display: flex;
-      gap: 10px;
-      padding: 12px 0 14px;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 0 12px;
       border-bottom: 2.5px dashed var(--dash);
     }
 
-    .inp {
-      flex: 1;
+    .add-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .inp, .sel {
       font-family: 'Patrick Hand', cursive;
-      font-size: 22px;
-      padding: 8px 12px;
+      font-size: 17px;
+      padding: 6px 10px;
       color: var(--ink);
       background: #fff;
       border: 2.5px solid var(--ink);
@@ -146,33 +115,44 @@
       outline: none;
     }
 
-    ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    .inp { flex: 1; min-width: 120px; }
+    .sel { max-width: 155px; }
+
+    .cat-block { padding-top: 10px; }
+
+    .cat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 2px 6px;
+      border-bottom: 2px solid var(--ink);
     }
+
+    .cat-title { font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700; margin: 0; line-height: 1; }
+    .cat-acts { display: flex; gap: 4px; flex-wrap: wrap; }
+
+    ul { list-style: none; margin: 0; padding: 0; }
 
     .row {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 16px 4px;
-      border-bottom: 2.5px dashed var(--dash);
+      gap: 10px;
+      padding: 10px 2px;
+      border-bottom: 2px dashed var(--dash);
     }
 
-    .row:last-child {
-      border-bottom: none;
-    }
+    .row:last-child { border-bottom: none; }
 
     .chk {
-      width: 36px;
-      height: 36px;
+      width: 26px;
+      height: 26px;
       flex-shrink: 0;
-      border: 3px solid var(--ink);
-      border-radius: 9px;
+      border: 2.8px solid var(--ink);
+      border-radius: 7px;
       background: #fff;
       color: #fff;
-      font-size: 22px;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
       display: grid;
@@ -180,71 +160,52 @@
       padding: 0;
     }
 
-    .chk.on {
-      background: var(--ink);
-      color: #fff;
-    }
+    .chk.on { background: var(--ink); color: #fff; }
 
-    .txt {
+    .txt-wrap {
       flex: 1;
-      font-size: 26px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
       cursor: pointer;
       user-select: none;
       word-break: break-word;
+      min-width: 0;
     }
 
-    .row.done .txt {
+    .txt { font-size: 19px; line-height: 1.15; }
+    .qty-tag { font-size: 15px; color: var(--muted); white-space: nowrap; }
+
+    .row.done .txt, .row.done .qty-tag {
       text-decoration: line-through;
-      text-decoration-thickness: 3px;
+      text-decoration-thickness: 2.5px;
       color: var(--muted);
     }
 
-    .acts {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+    .qty-val { min-width: 22px; text-align: center; font-size: 16px; }
+    .acts { display: flex; gap: 3px; flex-shrink: 0; }
 
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 28px 10px;
-      font-size: 22px;
-    }
+    .empty { text-align: center; color: var(--muted); padding: 24px 8px; font-size: 18px; }
+    .foot { display: flex; justify-content: center; padding-top: 12px; }
 
-    .foot {
-      display: flex;
-      justify-content: center;
-      padding-top: 14px;
-    }
-
-    /* Barra inferior */
     .bottom-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
-    .bottom-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .status {
-      font-size: 16px;
-      color: var(--muted);
-    }
-
+    .bottom-actions { display: flex; align-items: center; gap: 8px; }
+    .status { font-size: 14px; color: var(--muted); }
     .hide { display: none !important; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="head">
-      <svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#0a0a0a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="#0a0a0a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M16 17 C16 9, 32 9, 32 17" />
         <path d="M10 17 L38 17 L35 40 L13 40 Z" />
         <line x1="18" y1="25" x2="30" y2="25" stroke-width="2.6" />
@@ -259,23 +220,30 @@
     </header>
 
     <nav class="tabs">
-      <button id="tab-master" class="sketch-box tab-btn active" type="button">Lista habitual</button>
+      <button id="tab-master" class="sketch-box tab-btn active" type="button">Productos</button>
       <button id="tab-shop" class="sketch-box tab-btn" type="button">Ir a comprar</button>
     </nav>
 
     <main class="sheet">
       <div id="view-master">
-        <form id="add-form" class="add-form hide">
-          <input id="inp-new" class="inp" type="text" placeholder="Añadir producto..." autocomplete="off" />
-          <button class="sketch-box btn-sm" type="submit">Añadir</button>
-        </form>
-        <ul id="list-master"></ul>
+        <div id="edit-forms" class="edit-forms hide">
+          <form id="add-form" class="add-form">
+            <input id="inp-new" class="inp" type="text" placeholder="Producto..." autocomplete="off" />
+            <select id="sel-cat" class="sel" title="Categoría"></select>
+            <button class="sketch-box btn-sm" type="submit">Añadir</button>
+          </form>
+          <form id="add-cat-form" class="add-form">
+            <input id="inp-cat" class="inp" type="text" placeholder="Nueva categoría..." autocomplete="off" />
+            <button class="sketch-box btn-sm" type="submit">+ Categoría</button>
+          </form>
+        </div>
+        <div id="list-master"></div>
       </div>
 
       <div id="view-shop" class="hide">
-        <ul id="list-shop"></ul>
+        <div id="list-shop"></div>
         <div class="foot">
-          <button id="btn-clear" class="sketch-box btn-sm hide" type="button">Nueva compra</button>
+          <button id="btn-clear" class="sketch-box btn-sm hide" type="button">Finalizar compra</button>
         </div>
       </div>
     </main>
@@ -290,56 +258,83 @@
   </div>
 
   <script>
-    const KEY = 'lista_compra_sketch_sheet_v1';
+    const KEY = 'lista_compra_sketch_cat_v3';
     const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwA-gNZcjwu8FYpf1hYuAL_HC1YBd62LCUxbvJ8oJEyF2qqnqQfhKLkKON49NnIdJOf/exec';
 
+    const DEFAULT_CATS = ['Fruta y verdura', 'Panadería y lácteos', 'Carnicería', 'Despensa', 'Limpieza'];
+
     const SEED = [
-      { id: '1', text: 'Pan', selected: false, checked: false },
-      { id: '2', text: 'Leche', selected: false, checked: false },
-      { id: '3', text: 'Huevos', selected: false, checked: false },
-      { id: '4', text: 'Tomates', selected: false, checked: false },
-      { id: '5', text: 'Plátanos', selected: false, checked: false },
-      { id: '6', text: 'Pechuga de pollo', selected: false, checked: false },
-      { id: '7', text: 'Arroz', selected: false, checked: false },
-      { id: '8', text: 'Pasta', selected: false, checked: false },
-      { id: '9', text: 'Aceite de oliva', selected: false, checked: false },
-      { id: '10', text: 'Lechuga', selected: false, checked: false },
-      { id: '11', text: 'Yogures', selected: false, checked: false },
-      { id: '12', text: 'Café', selected: false, checked: false }
+      { id: '1', text: 'Plátanos', qty: 1, cat: 'Fruta y verdura', selected: false, checked: false },
+      { id: '2', text: 'Tomates', qty: 1, cat: 'Fruta y verdura', selected: false, checked: false },
+      { id: '3', text: 'Lechuga', qty: 1, cat: 'Fruta y verdura', selected: false, checked: false },
+      { id: '4', text: 'Pan', qty: 1, cat: 'Panadería y lácteos', selected: false, checked: false },
+      { id: '5', text: 'Leche', qty: 1, cat: 'Panadería y lácteos', selected: false, checked: false },
+      { id: '6', text: 'Huevos', qty: 1, cat: 'Panadería y lácteos', selected: false, checked: false },
+      { id: '7', text: 'Yogures', qty: 1, cat: 'Panadería y lácteos', selected: false, checked: false },
+      { id: '8', text: 'Pechuga de pollo', qty: 1, cat: 'Carnicería', selected: false, checked: false },
+      { id: '9', text: 'Arroz', qty: 1, cat: 'Despensa', selected: false, checked: false },
+      { id: '10', text: 'Pasta', qty: 1, cat: 'Despensa', selected: false, checked: false },
+      { id: '11', text: 'Aceite de oliva', qty: 1, cat: 'Despensa', selected: false, checked: false },
+      { id: '12', text: 'Café', qty: 1, cat: 'Despensa', selected: false, checked: false },
+      { id: '13', text: 'Detergente', qty: 1, cat: 'Limpieza', selected: false, checked: false }
     ];
 
-    let items = loadLocal();
+    let state = loadLocal();
     let tab = 'master';
     let editing = false;
     let timer = null;
 
     const $ = id => document.getElementById(id);
 
+    function normalizeState(raw) {
+      const baseCats = Array.isArray(raw?.cats) && raw.cats.filter(Boolean).length
+        ? [...new Set(raw.cats.map(c => String(c).trim()).filter(Boolean))]
+        : [...DEFAULT_CATS];
+
+      const rawItems = Array.isArray(raw?.items) ? raw.items : [];
+      const items = rawItems.map((it, idx) => {
+        const cleanCat = String(it?.cat || '').trim();
+        const cat = cleanCat || baseCats[0] || 'General';
+        if (!baseCats.includes(cat)) baseCats.push(cat);
+        return {
+          id: String(it?.id ?? Date.now() + idx),
+          text: String(it?.text ?? ''),
+          qty: Math.max(1, parseInt(it?.qty, 10) || 1),
+          cat,
+          selected: Boolean(it?.selected),
+          checked: Boolean(it?.checked)
+        };
+      });
+
+      return { cats: baseCats, items };
+    }
+
     function loadLocal() {
       try {
         const raw = localStorage.getItem(KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed;
+          if (parsed && Array.isArray(parsed.items)) return normalizeState(parsed);
         }
       } catch {}
-      return SEED.map(x => ({ ...x }));
+      return { cats: [...DEFAULT_CATS], items: SEED.map(x => ({ ...x })) };
     }
 
     function setStatus(msg) { $('status').textContent = msg; }
 
     function save() {
-      localStorage.setItem(KEY, JSON.stringify(items));
+      localStorage.setItem(KEY, JSON.stringify(state));
       clearTimeout(timer);
       setStatus('Guardando...');
       timer = setTimeout(async () => {
         try {
-          await fetch(SHEETS_URL, {
+          const res = await fetch(SHEETS_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ items })
+            body: JSON.stringify({ items: state.items, cats: state.cats })
           });
-          setStatus('Sincronizado');
+          const data = await res.json();
+          setStatus(data && data.ok ? 'Sincronizado' : 'Error al guardar');
         } catch {
           setStatus('Guardado en local');
         }
@@ -353,10 +348,22 @@
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.items)) {
           if (data.items.length > 0) {
-            items = data.items;
-            localStorage.setItem(KEY, JSON.stringify(items));
-            render();
-          } else if (items.length > 0) {
+            const sheetCats = Array.isArray(data.cats)
+              ? data.cats.map(c => String(c).trim()).filter(Boolean)
+              : [];
+            const hasRealCats = sheetCats.length > 0 || data.items.some(it => String(it.cat || '').trim() !== '');
+
+            if (hasRealCats) {
+              state = normalizeState({
+                cats: sheetCats.length ? sheetCats : state.cats,
+                items: data.items
+              });
+              localStorage.setItem(KEY, JSON.stringify(state));
+              render();
+            } else {
+              save();
+            }
+          } else if (state.items.length > 0) {
             save();
           }
           setStatus('Sincronizado');
@@ -368,93 +375,244 @@
       }
     }
 
-    function renderMaster() {
-      const ul = $('list-master');
-      ul.innerHTML = '';
-      if (!items.length) {
-        ul.innerHTML = '<li class="empty">Lista vacía.</li>';
-        return;
-      }
+    function syncCatSelect() {
+      const sel = $('sel-cat');
+      const prev = sel.value;
+      sel.innerHTML = '';
+      state.cats.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        sel.append(opt);
+      });
+      if (state.cats.includes(prev)) sel.value = prev;
+    }
 
-      items.forEach((it, i) => {
-        const li = document.createElement('li');
-        li.className = 'row';
+    function createRow(it, isShop) {
+      const li = document.createElement('li');
+      li.className = 'row' + (isShop && it.checked ? ' done' : '');
 
-        const chk = document.createElement('button');
-        chk.type = 'button';
-        chk.className = 'chk' + (it.selected ? ' on' : '');
-        chk.textContent = it.selected ? '✓' : '';
-        chk.onclick = () => {
+      const chk = document.createElement('button');
+      chk.type = 'button';
+      const active = isShop ? it.checked : it.selected;
+      chk.className = 'chk' + (active ? ' on' : '');
+      chk.textContent = active ? '✓' : '';
+      chk.onclick = () => {
+        if (isShop) {
+          it.checked = !it.checked;
+        } else {
           it.selected = !it.selected;
-          if (!it.selected) it.checked = false;
+          if (!it.selected) {
+            it.checked = false;
+            it.qty = 1;
+          }
+        }
+        save(); render();
+      };
+
+      const txtWrap = document.createElement('div');
+      txtWrap.className = 'txt-wrap';
+      txtWrap.onclick = () => chk.click();
+
+      const txt = document.createElement('span');
+      txt.className = 'txt';
+      txt.textContent = it.text;
+
+      const qtyTag = document.createElement('span');
+      qtyTag.className = 'qty-tag';
+      qtyTag.textContent = isShop && it.qty > 1 ? `×${it.qty}` : '';
+
+      txtWrap.append(txt, qtyTag);
+      li.append(chk, txtWrap);
+
+      if (isShop) {
+        const qtyCtrl = document.createElement('div');
+        qtyCtrl.className = 'qty-ctrl';
+
+        const minus = document.createElement('button');
+        minus.type = 'button'; minus.className = 'sketch-box btn-ico'; minus.textContent = '−';
+        minus.onclick = () => {
+          const current = it.qty || 1;
+          if (current <= 1) {
+            it.selected = false;
+            it.checked = false;
+            it.qty = 1;
+          } else {
+            it.qty = current - 1;
+          }
           save(); render();
         };
 
-        const txt = document.createElement('span');
-        txt.className = 'txt';
-        txt.textContent = it.text;
-        txt.onclick = () => chk.click();
+        const qVal = document.createElement('span');
+        qVal.className = 'qty-val';
+        qVal.textContent = it.qty || 1;
 
-        li.append(chk, txt);
+        const plus = document.createElement('button');
+        plus.type = 'button'; plus.className = 'sketch-box btn-ico'; plus.textContent = '+';
+        plus.onclick = () => { it.qty = (it.qty || 1) + 1; save(); render(); };
 
-        if (editing) {
-          const acts = document.createElement('div');
-          acts.className = 'acts';
+        qtyCtrl.append(minus, qVal, plus);
+        li.append(qtyCtrl);
+      } else if (editing) {
+        const acts = document.createElement('div');
+        acts.className = 'acts';
 
-          const up = document.createElement('button');
-          up.type = 'button'; up.className = 'sketch-box btn-ico'; up.textContent = '↑';
-          up.disabled = i === 0;
-          up.style.opacity = i === 0 ? '0.35' : '1';
-          up.onclick = () => { [items[i - 1], items[i]] = [items[i], items[i - 1]]; save(); render(); };
+        const idxGlobal = state.items.indexOf(it);
+        const up = document.createElement('button');
+        up.type = 'button'; up.className = 'sketch-box btn-ico'; up.textContent = '↑';
+        up.disabled = idxGlobal <= 0;
+        up.style.opacity = idxGlobal <= 0 ? '0.35' : '1';
+        up.onclick = () => {
+          [state.items[idxGlobal - 1], state.items[idxGlobal]] = [state.items[idxGlobal], state.items[idxGlobal - 1]];
+          save(); render();
+        };
 
-          const dn = document.createElement('button');
-          dn.type = 'button'; dn.className = 'sketch-box btn-ico'; dn.textContent = '↓';
-          dn.disabled = i === items.length - 1;
-          dn.style.opacity = i === items.length - 1 ? '0.35' : '1';
-          dn.onclick = () => { [items[i + 1], items[i]] = [items[i], items[i + 1]]; save(); render(); };
+        const dn = document.createElement('button');
+        dn.type = 'button'; dn.className = 'sketch-box btn-ico'; dn.textContent = '↓';
+        dn.disabled = idxGlobal >= state.items.length - 1;
+        dn.style.opacity = idxGlobal >= state.items.length - 1 ? '0.35' : '1';
+        dn.onclick = () => {
+          [state.items[idxGlobal + 1], state.items[idxGlobal]] = [state.items[idxGlobal], state.items[idxGlobal + 1]];
+          save(); render();
+        };
 
-          const del = document.createElement('button');
-          del.type = 'button'; del.className = 'sketch-box btn-ico'; del.textContent = '✕';
-          del.onclick = () => { items.splice(i, 1); save(); render(); };
+        const del = document.createElement('button');
+        del.type = 'button'; del.className = 'sketch-box btn-ico'; del.textContent = '✕';
+        del.onclick = () => { state.items.splice(idxGlobal, 1); save(); render(); };
 
-          acts.append(up, dn, del);
-          li.append(acts);
-        }
+        acts.append(up, dn, del);
+        li.append(acts);
+      }
 
-        ul.append(li);
-      });
+      return li;
     }
 
-    function renderShop() {
-      const ul = $('list-shop');
-      ul.innerHTML = '';
-      const sel = items.filter(it => it.selected);
-      $('btn-clear').classList.toggle('hide', sel.length === 0);
+    function renderMaster() {
+      syncCatSelect();
+      const box = $('list-master');
+      box.innerHTML = '';
 
-      if (!sel.length) {
-        ul.innerHTML = '<li class="empty">Selecciona cosas en «Lista habitual».</li>';
+      if (!state.cats.length && !state.items.length) {
+        box.innerHTML = '<div class="empty">Lista vacía.</div>';
         return;
       }
 
-      const ordered = [...sel.filter(it => !it.checked), ...sel.filter(it => it.checked)];
-      ordered.forEach(it => {
-        const li = document.createElement('li');
-        li.className = 'row' + (it.checked ? ' done' : '');
+      state.cats.forEach((cat, cIdx) => {
+        const catItems = state.items.filter(it => it.cat === cat);
+        if (!editing && !catItems.length) return;
 
-        const chk = document.createElement('button');
-        chk.type = 'button';
-        chk.className = 'chk' + (it.checked ? ' on' : '');
-        chk.textContent = it.checked ? '✓' : '';
-        chk.onclick = () => { it.checked = !it.checked; save(); render(); };
+        const block = document.createElement('div');
+        block.className = 'cat-block';
 
-        const txt = document.createElement('span');
-        txt.className = 'txt';
-        txt.textContent = it.text;
-        txt.onclick = () => chk.click();
+        const head = document.createElement('div');
+        head.className = 'cat-head';
 
-        li.append(chk, txt);
-        ul.append(li);
+        const h2 = document.createElement('h2');
+        h2.className = 'cat-title';
+        h2.textContent = cat;
+        head.append(h2);
+
+        if (editing) {
+          const cActs = document.createElement('div');
+          cActs.className = 'cat-acts';
+
+          const rename = document.createElement('button');
+          rename.type = 'button'; rename.className = 'sketch-box btn-ico'; rename.textContent = '✎';
+          rename.title = 'Renombrar categoría';
+          rename.onclick = () => {
+            const next = prompt('Nuevo nombre de categoría:', cat);
+            if (!next) return;
+            const clean = next.trim();
+            if (!clean || clean === cat) return;
+            state.cats[cIdx] = clean;
+            state.items.forEach(it => { if (it.cat === cat) it.cat = clean; });
+            save(); render();
+          };
+
+          const up = document.createElement('button');
+          up.type = 'button'; up.className = 'sketch-box btn-ico'; up.textContent = '↑';
+          up.disabled = cIdx === 0;
+          up.style.opacity = cIdx === 0 ? '0.35' : '1';
+          up.onclick = () => {
+            [state.cats[cIdx - 1], state.cats[cIdx]] = [state.cats[cIdx], state.cats[cIdx - 1]];
+            save(); render();
+          };
+
+          const dn = document.createElement('button');
+          dn.type = 'button'; dn.className = 'sketch-box btn-ico'; dn.textContent = '↓';
+          dn.disabled = cIdx === state.cats.length - 1;
+          dn.style.opacity = cIdx === state.cats.length - 1 ? '0.35' : '1';
+          dn.onclick = () => {
+            [state.cats[cIdx + 1], state.cats[cIdx]] = [state.cats[cIdx], state.cats[cIdx + 1]];
+            save(); render();
+          };
+
+          const del = document.createElement('button');
+          del.type = 'button'; del.className = 'sketch-box btn-ico'; del.textContent = '✕';
+          del.title = 'Borrar categoría';
+          del.onclick = () => {
+            state.cats.splice(cIdx, 1);
+            const fallback = state.cats[0] || 'General';
+            if (!state.cats.length) state.cats.push(fallback);
+            state.items.forEach(it => { if (it.cat === cat) it.cat = fallback; });
+            save(); render();
+          };
+
+          cActs.append(rename, up, dn, del);
+          head.append(cActs);
+        }
+
+        const ul = document.createElement('ul');
+        catItems.forEach(it => ul.append(createRow(it, false)));
+
+        block.append(head, ul);
+        box.append(block);
       });
+
+      if (!box.children.length) {
+        box.innerHTML = '<div class="empty">No hay productos. Pulsa Editar para añadir.</div>';
+      }
+    }
+
+    function renderShop() {
+      const box = $('list-shop');
+      box.innerHTML = '';
+      const sel = state.items.filter(it => it.selected);
+      $('btn-clear').classList.toggle('hide', sel.length === 0);
+
+      if (!sel.length) {
+        box.innerHTML = '<div class="empty">Selecciona cosas en «Productos».</div>';
+        return;
+      }
+
+      const pending = sel.filter(it => !it.checked);
+      const done = sel.filter(it => it.checked);
+
+      state.cats.forEach(cat => {
+        const group = pending.filter(it => it.cat === cat);
+        if (!group.length) return;
+        const block = document.createElement('div');
+        block.className = 'cat-block';
+        const h2 = document.createElement('h2');
+        h2.className = 'cat-title';
+        h2.textContent = cat;
+        const ul = document.createElement('ul');
+        group.forEach(it => ul.append(createRow(it, true)));
+        block.append(h2, ul);
+        box.append(block);
+      });
+
+      if (done.length) {
+        const block = document.createElement('div');
+        block.className = 'cat-block';
+        const h2 = document.createElement('h2');
+        h2.className = 'cat-title';
+        h2.textContent = 'Hecho';
+        const ul = document.createElement('ul');
+        done.forEach(it => ul.append(createRow(it, true)));
+        block.append(h2, ul);
+        box.append(block);
+      }
     }
 
     function render() {
@@ -466,7 +624,7 @@
       $('btn-edit').classList.toggle('hide', !isMaster);
       $('btn-edit').textContent = editing ? 'Listo' : 'Editar';
       $('btn-edit').classList.toggle('active', editing);
-      $('add-form').classList.toggle('hide', !editing);
+      $('edit-forms').classList.toggle('hide', !editing);
 
       isMaster ? renderMaster() : renderShop();
     }
@@ -480,13 +638,30 @@
       e.preventDefault();
       const text = $('inp-new').value.trim();
       if (!text) return;
-      items.push({ id: String(Date.now()), text, selected: false, checked: false });
+      const cat = $('sel-cat').value || state.cats[0] || 'General';
+      state.items.push({ id: String(Date.now()), text, qty: 1, cat, selected: false, checked: false });
       $('inp-new').value = '';
       save(); render(); $('inp-new').focus();
     };
 
+    $('add-cat-form').onsubmit = e => {
+      e.preventDefault();
+      const cat = $('inp-cat').value.trim();
+      if (!cat) return;
+      if (!state.cats.includes(cat)) state.cats.push(cat);
+      $('inp-cat').value = '';
+      save(); render();
+    };
+
     $('btn-clear').onclick = () => {
-      items.forEach(it => { it.selected = false; it.checked = false; });
+      const remaining = state.items.filter(it => it.selected && !it.checked).length;
+      if (remaining > 0) {
+        const msg = remaining === 1
+          ? 'Queda 1 producto sin tachar. ¿Seguro que quieres finalizar la compra?'
+          : `Quedan ${remaining} productos sin tachar. ¿Seguro que quieres finalizar la compra?`;
+        if (!confirm(msg)) return;
+      }
+      state.items.forEach(it => { it.selected = false; it.checked = false; it.qty = 1; });
       save(); render();
     };
 
